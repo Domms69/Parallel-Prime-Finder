@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "parallel-sentiment-analysis"
+version = "1.0.0"
+description = "Benchmark parallel vs serial sentiment analysis menggunakan TextBlob & multiprocessing"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["sentiment-analysis", "parallel-computing", "benchmark", "multiprocessing"]
+
+authors = [
+    { name = "Mahasiswa Komputasi Paralel" },
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "textblob>=0.17.1",
+    "matplotlib>=3.7.0",
+    "numpy>=1.24.0",
+    "flask>=2.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+sentiment-benchmark = "src.main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
